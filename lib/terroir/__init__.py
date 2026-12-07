@@ -1,3 +1,3 @@
 # Copyright 2019-2026, Ryan P. Kelly.
 
-__version__ = "0.11"
+__version__ = "0.12"

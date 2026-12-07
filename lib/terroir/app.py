@@ -325,6 +325,7 @@ class App(object):
             "initialization required",
             "Module not installed",
             "Missing required provider",
+            "there is no package for",
             "Enter a value:",
             pexpect.EOF,
         ]
@@ -332,7 +333,7 @@ class App(object):
         found_index = process.expect(expected_text)
 
         # initialization required, run to completion, re-call with init
-        if found_index in (0, 1, 2):
+        if found_index in (0, 1, 2, 3):
 
             cleanup()
 
@@ -355,12 +356,12 @@ class App(object):
             )
 
         # user needs to type
-        elif found_index == 3:
+        elif found_index == 4:
             answer = input("")
             process.sendline(answer)
 
         # program ran to completion, no input needed
-        elif found_index == 4:
+        elif found_index == 5:
             pass
 
         else:
